@@ -108,6 +108,8 @@ pub trait Editor: Hash {
 
 #[cfg(feature = "egui")]
 #[derive(Default, Debug, Clone)]
+// egui's `persistence` feature requires `get_persisted`/`insert_persisted` types to be serde-serializable.
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct CursorState(Option<CCursorRange>);
 
 #[cfg(feature = "editor")]
